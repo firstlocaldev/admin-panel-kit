@@ -1,10 +1,16 @@
 # admin-panel-kit
 
+[![CI](https://github.com/firstlocaldev/admin-panel-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/firstlocaldev/admin-panel-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![version](https://img.shields.io/badge/version-0.2.0-informational)
+
 Admin login for a small web app or bot backend: a password stored as an scrypt hash, optional authenticator-app code (TOTP), a signed `HttpOnly` session cookie, lockout after failed attempts and an email alert to the owner.
-Privacy-first and self-hosted: no auth provider, no tracking, mail goes through your own Resend account only if you want alerts.
+There is no outside auth provider; mail goes through your own Resend account, and only if you turn alerts on.
 You get a ready Express router and a guard for your own admin routes.
 
-Built from two modules kept in `packages/`: [`admin-auth`](packages/admin-auth) and [`email-resend`](packages/email-resend). `src/` is the glue.
+The login logic is in [`admin-auth`](packages/admin-auth), the alert mail in [`email-resend`](packages/email-resend), and `src/` joins them.
+
+Not an npm package: clone the repo and run the example. It does not replace a security review of your own app.
 
 ## Example
 
@@ -54,10 +60,6 @@ More: [`packages/admin-auth/README.md`](packages/admin-auth/README.md), [`packag
 - One login is also limited across all addresses: after more than 20 failures in an hour, addresses from which that login never signed in successfully get 429 until the hour passes (you get a mail). During an attack a NEW address of the admin waits; an address he logged in from before (the last 50 are remembered, in memory) still gets in. That is still about 21 guesses an hour per login, so turn on TOTP or use a password of 16+ characters; during an attack a new address of the admin waits up to an hour.
 - Lockout, known addresses and used-code memory live in the process: a restart forgets them and several processes do not share them. Limit at the proxy too.
 
-## Need a bot like this?
+## License
 
-Need an admin panel or a secure login built for your project? Contact me:
-
-Telegram: [@firstlocaldev](https://t.me/firstlocaldev) · Channel: [@firstlocal](https://t.me/firstlocal)
-
-MIT, firstlocaldev.
+MIT, see [LICENSE](LICENSE).

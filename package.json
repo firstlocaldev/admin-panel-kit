@@ -4,9 +4,25 @@
   "description": "Admin login for a small web app: scrypt password, TOTP, signed session cookie, lockout and email alerts. Self-hosted, no third-party auth.",
   "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firstlocaldev/admin-panel-kit.git"
+  },
+  "homepage": "https://github.com/firstlocaldev/admin-panel-kit#readme",
+  "bugs": {
+    "url": "https://github.com/firstlocaldev/admin-panel-kit/issues"
+  },
   "author": "firstlocaldev",
-  "keywords": ["admin", "auth", "totp", "email", "self-hosted"],
-  "engines": { "node": ">=22" },
+  "keywords": [
+    "admin",
+    "auth",
+    "totp",
+    "email",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file=.env examples/server.js",
     "hash": "node examples/hash-password.js",
