@@ -60,6 +60,10 @@ More: [`packages/admin-auth/README.md`](packages/admin-auth/README.md), [`packag
 - One login is also limited across all addresses: after more than 20 failures in an hour, addresses from which that login never signed in successfully get 429 until the hour passes (you get a mail). During an attack a NEW address of the admin waits; an address he logged in from before (the last 50 are remembered, in memory) still gets in. That is still about 21 guesses an hour per login, so turn on TOTP or use a password of 16+ characters; during an attack a new address of the admin waits up to an hour.
 - Lockout, known addresses and used-code memory live in the process: a restart forgets them and several processes do not share them. Limit at the proxy too.
 
+## Origin
+
+Extracted from a subscription service I have been building and running since October 2026, then made standalone and covered by its own tests.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
