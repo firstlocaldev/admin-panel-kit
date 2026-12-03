@@ -1,0 +1,18 @@
+{
+  "name": "admin-panel-kit",
+  "version": "0.2.0",
+  "description": "Admin login for a small web app: scrypt password, TOTP, signed session cookie, lockout and email alerts. Self-hosted, no third-party auth.",
+  "private": true,
+  "license": "MIT",
+  "author": "firstlocaldev",
+  "keywords": ["admin", "auth", "totp", "email", "self-hosted"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file=.env examples/server.js",
+    "hash": "node examples/hash-password.js",
+    "test": "node --test \"tests/**/*.test.js\" \"packages/*/tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

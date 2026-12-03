@@ -1,0 +1,22 @@
+{
+  "name": "admin-auth",
+  "version": "0.2.0",
+  "description": "Admin login without dependencies: scrypt password hash, TOTP (RFC 6238), signed session cookie, lockout after failures.",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "firstlocaldev",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}

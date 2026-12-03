@@ -1,0 +1,22 @@
+{
+  "name": "email-resend",
+  "version": "0.1.0",
+  "description": "Send email through the Resend API: HTML-escaping templates, retry on 429/5xx, dry-run mode. Zero dependencies.",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "firstlocaldev",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}
